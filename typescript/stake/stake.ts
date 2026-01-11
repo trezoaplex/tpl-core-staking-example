@@ -1,11 +1,11 @@
-import { createSignerFromKeypair, signerIdentity, publicKey, transactionBuilder, Transaction } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { addPlugin, updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
-import { base58 } from '@metaplex-foundation/umi/serializers';
+import { createSignerFromKeypair, signerIdentity, publicKey, transactionBuilder, Transaction } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { addPlugin, updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
+import { base58 } from '@trezoaplex-foundation/umi/serializers';
 
 import wallet from "../wallet.json";
 
-const umi = createUmi("https://api.devnet.solana.com", "finalized")
+const umi = createUmi("https://api.devnet.trezoa.com", "finalized")
 
 let keyair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(wallet));
 const myKeypairSigner = createSignerFromKeypair(umi, keyair);
@@ -94,5 +94,5 @@ umi.use(signerIdentity(myKeypairSigner));
     }
 
     // Deserialize the Signature from the Transaction
-    console.log(`Asset Staked: https://solana.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
+    console.log(`Asset Staked: https://trezoa.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
 })();

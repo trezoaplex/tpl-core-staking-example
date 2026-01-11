@@ -1,5 +1,5 @@
 use anchor_lang::prelude::*;
-use mpl_core::{
+use tpl_core::{
     ID as CORE_PROGRAM_ID,
     fetch_plugin,
     accounts::{BaseAssetV1, BaseCollectionV1}, 
@@ -10,12 +10,12 @@ use mpl_core::{
 declare_id!("2ni2nmjhvYD8trLvmWH7CnAhm9gKmmafCGwW6Ank4atr");
 
 #[program]
-pub mod core_rust_staking_example {
+pub mod core_rust_staking_exatple {
     use super::*; 
 
     pub fn stake(ctx: Context<Stake>) -> Result<()> {  
         // Check if the asset has the attribute plugin already on
-        match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes) {
+        match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes) {
             Ok((_, fetched_attribute_list, _)) => {
                 // If yes, check if the asset is already staked, and if the staking attribute are already initialized
                 let mut attribute_list: Vec<Attribute> = Vec::new();
@@ -82,7 +82,7 @@ pub mod core_rust_staking_example {
 
     pub fn unstake(ctx: Context<Stake>) -> Result<()> {
         // Check if the asset has the attribute plugin already on
-        match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes) {
+        match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes) {
             Ok((_, fetched_attribute_list, _)) => {
                 let mut attribute_list: Vec<Attribute> = Vec::new();
                 let mut is_initialized: bool = false;

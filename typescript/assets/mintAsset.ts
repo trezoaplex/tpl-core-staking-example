@@ -1,9 +1,9 @@
-import { generateSigner, percentAmount, createSignerFromKeypair, signerIdentity, publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { createPlugin, createV1, pluginAuthority, ruleSet, fetchAssetV1 } from '@metaplex-foundation/mpl-core'
-import { base58 } from '@metaplex-foundation/umi/serializers';
+import { generateSigner, percentAmount, createSignerFromKeypair, signerIdentity, publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { createPlugin, createV1, pluginAuthority, ruleSet, fetchAssetV1 } from '@trezoaplex-foundation/tpl-core'
+import { base58 } from '@trezoaplex-foundation/umi/serializers';
 
-import wallet from "/Users/leo/.config/solana/id.json";
+import wallet from "/Users/leo/.config/trezoa/id.json";
 
 const umi = createUmi("http://127.0.0.1:8899", "finalized")
 
@@ -20,13 +20,13 @@ umi.use(signerIdentity(myKeypairSigner));
     // Generate the Asset
     const tx = await createV1(umi, {
         name: 'My NFT',
-        uri: 'https://example.com/my-nft.json',
+        uri: 'https://exatple.com/my-nft.json',
         asset: asset,
     }).sendAndConfirm(umi, { send: { skipPreflight: true } });
 
     // Deserialize the Signature from the Transaction
     const signature = base58.deserialize(tx.signature)[0];
-    console.log(`\nAsset Created: https://solana.fm/tx/${signature}?cluster=devnet-alpha`);
+    console.log(`\nAsset Created: https://trezoa.fm/tx/${signature}?cluster=devnet-alpha`);
 })();
 
 /*
@@ -50,14 +50,14 @@ umi.use(signerIdentity(myKeypairSigner));
 
 /*
 
-    Additional Example:
+    Additional Exatple:
     -----------------------------------
     - Create Asset With the Royalty Plugin:
 
         await createV1(umi, {
             asset: assetSigner,
             name: 'My NFT',
-            uri: 'https://example.com/my-nft.json',
+            uri: 'https://exatple.com/my-nft.json',
             plugins: [
                 {
                 plugin: createPlugin(

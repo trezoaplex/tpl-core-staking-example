@@ -1,11 +1,11 @@
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { createGenericFile, createSignerFromKeypair, signerIdentity } from "@metaplex-foundation/umi"
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { createGenericFile, createSignerFromKeypair, signerIdentity } from "@trezoaplex-foundation/umi"
 import { readFile } from "fs/promises";
-import { irysUploader } from "@metaplex-foundation/umi-uploader-irys";
+import { irysUploader } from "@trezoaplex-foundation/umi-uploader-irys";
 
 import wallet from "../wallet.json";
 
-const umi = createUmi("https://api.devnet.solana.com", "finalized")
+const umi = createUmi("https://api.devnet.trezoa.com", "finalized")
 umi.use(irysUploader());
 
 let keyair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(wallet));

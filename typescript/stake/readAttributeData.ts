@@ -1,10 +1,10 @@
-import { createSignerFromKeypair, signerIdentity, publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { fetchAsset } from '@metaplex-foundation/mpl-core'
+import { createSignerFromKeypair, signerIdentity, publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 import wallet from "../wallet.json";
 
-const umi = createUmi("https://api.devnet.solana.com", "finalized")
+const umi = createUmi("https://api.devnet.trezoa.com", "finalized")
 
 let keyair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(wallet));
 const myKeypairSigner = createSignerFromKeypair(umi, keyair);

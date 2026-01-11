@@ -1,11 +1,11 @@
-import { generateSigner, createSignerFromKeypair, signerIdentity, publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create, fetchCollection } from '@metaplex-foundation/mpl-core'
-import { base58 } from '@metaplex-foundation/umi/serializers';
+import { generateSigner, createSignerFromKeypair, signerIdentity, publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create, fetchCollection } from '@trezoaplex-foundation/tpl-core'
+import { base58 } from '@trezoaplex-foundation/umi/serializers';
 
 import wallet from "../wallet.json";
 
-const umi = createUmi("https://api.devnet.solana.com", "finalized")
+const umi = createUmi("https://api.devnet.trezoa.com", "finalized")
 
 let keyair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(wallet));
 const myKeypairSigner = createSignerFromKeypair(umi, keyair);
@@ -24,12 +24,12 @@ umi.use(signerIdentity(myKeypairSigner));
     // Generate the Asset
     const tx = await create(umi, {
         name: 'My NFT',
-        uri: 'https://example.com/my-nft.json',
+        uri: 'https://exatple.com/my-nft.json',
         asset,
         collection: fetchedCollection,
     }).sendAndConfirm(umi)
 
     // Deserialize the Signature from the Transaction
     const signature = base58.deserialize(tx.signature)[0];
-    console.log(`Asset added to the Collection: https://solana.fm/tx/${signature}?cluster=devnet-alpha`);
+    console.log(`Asset added to the Collection: https://trezoa.fm/tx/${signature}?cluster=devnet-alpha`);
 })();

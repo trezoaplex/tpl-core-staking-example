@@ -5,14 +5,14 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-core_rust_staking_example = "2ni2nmjhvYD8trLvmWH7CnAhm9gKmmafCGwW6Ank4atr"
+core_rust_staking_exatple = "2ni2nmjhvYD8trLvmWH7CnAhm9gKmmafCGwW6Ank4atr"
 
 [registry]
 url = "https://api.apr.dev"
 
 [provider]
 cluster = "devnet"
-wallet = "~/.config/solana/devnet.json"
+wallet = "~/.config/trezoa/devnet.json"
 
 [scripts]
 test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"

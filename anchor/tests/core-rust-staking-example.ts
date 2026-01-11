@@ -1,24 +1,24 @@
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
-import { CoreRustStakingExample } from "../target/types/core_rust_staking_example";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults"
-import { createSignerFromKeypair, generateSigner, signerIdentity, publicKey, TransactionBuilder } from "@metaplex-foundation/umi";
-import { MPL_CORE_PROGRAM_ID, mplCore, createV1, createCollectionV1, fetchAsset } from '@metaplex-foundation/mpl-core'
+import * as trezoa from "@coral-xyz/trezoa";
+import { Program } from "@coral-xyz/trezoa";
+import { CoreRustStakingExatple } from "../target/types/core_rust_staking_exatple";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults"
+import { createSignerFromKeypair, generateSigner, signerIdentity, publicKey, TransactionBuilder } from "@trezoaplex-foundation/umi";
+import { TPL_CORE_PROGRAM_ID, tplCore, createV1, createCollectionV1, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 
-describe("core-rust-staking-example", () => {
+describe("core-rust-staking-exatple", () => {
   // Configure the client to use the local cluster.
-  anchor.setProvider(anchor.AnchorProvider.env());
-  const wallet = anchor.Wallet.local();
-  const program = anchor.workspace.CoreRustStakingExample as Program<CoreRustStakingExample>;
-  const provider = anchor.getProvider();
+  trezoa.setProvider(trezoa.AnchorProvider.env());
+  const wallet = trezoa.Wallet.local();
+  const program = trezoa.workspace.CoreRustStakingExatple as Program<CoreRustStakingExatple>;
+  const provider = trezoa.getProvider();
   const connection = provider.connection;
 
-  // Metaplex Setup
+  // Trezoaplex Setup
   const umi = createUmi(connection.rpcEndpoint);
   let umiKeypair = umi.eddsa.createKeypairFromSecretKey(wallet.payer.secretKey);
   const signerKeypair = createSignerFromKeypair(umi, umiKeypair);
-  umi.use(signerIdentity(signerKeypair)).use(mplCore());
+  umi.use(signerIdentity(signerKeypair)).use(tplCore());
 
   // Helpers
   function wait(ms: number) {
@@ -35,7 +35,7 @@ describe("core-rust-staking-example", () => {
   }
 
   const log = async(signature: string): Promise<string> => {
-    console.log(`Your transaction signature: https://explorer.solana.com/transaction/${signature}?cluster=custom&customUrl=${connection.rpcEndpoint}`);
+    console.log(`Your transaction signature: https://explorer.trezoa.com/transaction/${signature}?cluster=custom&customUrl=${connection.rpcEndpoint}`);
     return signature;
   }
 
@@ -47,13 +47,13 @@ describe("core-rust-staking-example", () => {
       createCollectionV1(umi, {
         collection,
         name: 'My Collection',
-        uri: 'https://example.com/my-collection.json',
+        uri: 'https://exatple.com/my-collection.json',
       })
     ).add(
       createV1(umi, {
         asset: asset,
         name: 'My Nft',
-        uri: 'https://example.com/my-nft.json',
+        uri: 'https://exatple.com/my-nft.json',
         collection: collection.publicKey,
       })
     ).sendAndConfirm(umi)
@@ -67,7 +67,7 @@ describe("core-rust-staking-example", () => {
       payer: wallet.publicKey,
       asset: asset.publicKey,
       collection: collection.publicKey,
-      coreProgram: MPL_CORE_PROGRAM_ID,
+      coreProgram: TPL_CORE_PROGRAM_ID,
     })
     .signers([wallet.payer])
     .rpc();
@@ -85,7 +85,7 @@ describe("core-rust-staking-example", () => {
       payer: wallet.publicKey,
       asset: asset.publicKey,
       collection: collection.publicKey,
-      coreProgram: MPL_CORE_PROGRAM_ID,
+      coreProgram: TPL_CORE_PROGRAM_ID,
     })
     .signers([wallet.payer])
     .rpc();
@@ -101,7 +101,7 @@ describe("core-rust-staking-example", () => {
       payer: wallet.publicKey,
       asset: asset.publicKey,
       collection: collection.publicKey,
-      coreProgram: MPL_CORE_PROGRAM_ID,
+      coreProgram: TPL_CORE_PROGRAM_ID,
     })
     .signers([wallet.payer])
     .rpc();
@@ -119,7 +119,7 @@ describe("core-rust-staking-example", () => {
       payer: wallet.publicKey,
       asset: asset.publicKey,
       collection: collection.publicKey,
-      coreProgram: MPL_CORE_PROGRAM_ID,
+      coreProgram: TPL_CORE_PROGRAM_ID,
     })
     .signers([wallet.payer])
     .rpc();
