@@ -1,5 +1,5 @@
-import * as trezoa from "@coral-xyz/trezoa";
-import { Program } from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
+import { Program } from "@trezoa-xyz/trezoa";
 import { CoreRustStakingExatple } from "../target/types/core_rust_staking_exatple";
 import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults"
 import { createSignerFromKeypair, generateSigner, signerIdentity, publicKey, TransactionBuilder } from "@trezoaplex-foundation/umi";
